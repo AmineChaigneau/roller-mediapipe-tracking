@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "roller"
+version = "0.1.0"
+description = "Pose extraction and overlay rendering for roller sprint race videos using MediaPipe"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "Amine Chaigneau" }
+]
+dependencies = [
+  "mediapipe>=0.10.14",
+  "opencv-python>=4.8.0",
+  "numpy>=1.26,<2.0",
+  "pandas>=2.0.0",
+  "tqdm>=4.65.0",
+  "scipy>=1.10.0",
+  "click>=8.1.0"
+]
+
+[project.scripts]
+roller = "roller.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/roller"]
+
+
